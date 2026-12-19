@@ -8,7 +8,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 'use strict';
 // PASSWORD DIMOSTRATIVA: cambia questa parola prima di pubblicare. NON e' una protezione sicura.
-const ACCESS_WORD='Giappone2026!';
+const ACCESS_WORD='Ilo&Suppergiu';
 const STORE='ilario-japan-planner-v1';
 const seed=[{id:'d1',date:'2026-01-01',title:'Tokyo: primi passi',city:'Tokyo',items:[{id:'a1',time:'09:30',name:'Tempio Sensō-ji',type:'Luogo',notes:'Tappa di esempio: sostituisci orario e descrizione con il tuo programma.',lat:35.7148,lng:139.7967,url:'',done:false},{id:'a2',time:'14:00',name:'Shibuya Crossing',type:'Luogo',notes:'Esempio, non è una prenotazione.',lat:35.6595,lng:139.7005,url:'',done:false}]},{id:'d2',date:'2026-01-02',title:'Kyoto: templi e quartieri',city:'Kyoto',items:[{id:'a3',time:'10:00',name:'Fushimi Inari Taisha',type:'Luogo',notes:'Tappa dimostrativa.',lat:34.9671,lng:135.7727,url:'',done:false}]}];
 let data;try{const saved=JSON.parse(localStorage.getItem(STORE));data=Array.isArray(saved)&&saved.length?saved:structuredClone(seed)}catch{data=structuredClone(seed)}
