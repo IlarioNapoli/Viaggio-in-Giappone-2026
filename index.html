@@ -1,35 +1,325 @@
-<!doctype html><html lang="it"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giappone · Itinerario</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
-:root{font-family:Arial,Helvetica,sans-serif;color:#14252d;background:#eaf0ef}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4b89c1;outline-offset:2px}.wrap{max-width:1650px;margin:auto;padding:24px}.header{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}.kicker{font:600 13px ui-monospace,monospace;letter-spacing:2px;color:#466077;text-transform:uppercase}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}h1{font-size:clamp(48px,6vw,78px);margin:8px 0}h2{font-size:clamp(30px,3.5vw,46px);margin:12px 0}h3{font-size:24px;margin:0 0 8px}.muted{color:#637a89}.toolbar,.row,.links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{background:#fff;border:1px solid #cbd6d7;border-radius:6px;padding:10px 13px;color:#152a38}.btn.primary{background:#284d89;color:white;border-color:#284d89}.btn.warn{color:#a52d42}.days{display:flex;gap:9px;overflow:auto;padding:28px 0 24px}.day{flex:0 0 103px;text-align:left;border:1px solid #cbd6d7;border-top:7px solid var(--accent,#9b2840);background:#fff;border-radius:6px;padding:12px 10px;min-height:114px}.day.active{background:var(--accent,#9b2840);color:white}.day strong{font:700 26px ui-monospace,monospace}.day small{display:block;margin-top:4px}.grid{display:grid;grid-template-columns:minmax(320px,46%) minmax(340px,54%);gap:22px}.section{padding:8px 0 20px;border-bottom:1px solid #cbd6d7}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sectionhead h3{font:700 19px Arial;margin:0}.transport{color:#637a89;line-height:1.6;margin:10px 0 14px}.badge{font:600 12px ui-monospace,monospace;color:#315e78;text-transform:uppercase;letter-spacing:1px}.item{display:flex;gap:12px;padding:11px 0}.number{background:#9b2840;color:white;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;font-weight:bold}.itembody{flex:1;min-width:0}.itemtitle{font-weight:700}.notes{white-space:pre-wrap;color:#607786;line-height:1.45;margin:5px 0}.item.done .itemtitle{text-decoration:line-through;opacity:.6}.check{width:23px;height:23px;flex-shrink:0}.links{margin-top:7px}.links a{color:#284d89;font-size:13px}.links .btn{padding:4px 8px;font-size:12px}.mapbox{position:sticky;top:10px;align-self:start}.map{height:min(72vh,720px);min-height:400px;border:1px solid #cbd6d7;border-radius:8px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.filters button{padding:8px;border:1px solid #cbd6d7;background:white;border-radius:5px}.filters button.off{opacity:.4;text-decoration:line-through}.progress{height:7px;background:#d2dcdb;border-radius:6px;overflow:hidden;margin:18px 0}.progress div{height:100%;background:#9b2840}.overviewcard{display:block;width:100%;text-align:left;background:white;border:1px solid #cbd6d7;border-left:8px solid #9b2840;padding:15px;margin:12px 0;border-radius:7px}.overviewcard strong{font:26px Georgia}.overviewcard small{display:block;color:#657987;margin-top:6px}.overlay{position:fixed;inset:0;background:#263a40ed;display:grid;place-items:center;padding:16px;z-index:1000}.login,.dialog{background:white;border-radius:14px;padding:30px;width:min(100%,560px);max-height:90vh;overflow:auto}.login h1{font-size:44px}.field{display:block;margin:12px 0;font-weight:600}.field input,.field textarea,.field select{display:block;width:100%;padding:10px;border:1px solid #bbc8cb;border-radius:6px;margin-top:5px;background:white}.field textarea{min-height:80px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#1d3440b9;z-index:900;display:grid;place-items:center;padding:15px}.footer{color:#607786;font-size:12px;margin:28px 0}.editonly{display:none}.editing .editonly{display:inline-flex}.overviewintro{margin:12px 0;color:#657987}@media(max-width:900px){.grid{grid-template-columns:1fr}.mapbox{position:static}.map{height:420px}.wrap{padding:14px}}@media print{.toolbar,.days,.mapbox,.editonly,.overlay,.footer,.btn{display:none!important}.grid{display:block}.wrap{padding:0}}
-</style></head><body><div id="gate" class="overlay"><form id="login" class="login"><div class="kicker">IL MIO ITINERARIO</div><h1>Giappone</h1><p>Inserisci la parola d'ordine.</p><label class="field">Parola d'ordine<input id="password" type="password" required></label><p id="error" style="color:#a52d42" aria-live="polite"></p><button class="btn primary">Entra</button><p class="muted" style="font-size:12px">Questo accesso è solo visivo: il codice del sito pubblico è leggibile da chiunque.</p></form></div>
-<main id="app" class="wrap hidden"><header class="header"><div><div class="kicker" id="range"></div><h1>Giappone</h1><div class="muted" id="stats"></div></div><div class="toolbar"><label class="row"><input type="checkbox" id="editmode"> Modifica</label><button class="btn" id="poster">Poster</button><button class="btn" id="exportText">Esporta testo</button><button class="btn" id="exportJson">Backup JSON</button><label class="btn">Importa JSON<input id="importJson" type="file" accept=".json,application/json" hidden></label><button class="btn" id="logout">Esci</button></div></header><nav id="days" class="days" aria-label="Giornate"></nav><div class="toolbar editonly" style="margin-bottom:12px"><button class="btn" id="addDay">+ Giornata</button><button class="btn warn" id="deleteDay">Elimina giornata</button></div><div class="grid"><section><div class="kicker" id="dayKicker"></div><h2 id="dayTitle"></h2><div class="muted" id="dayDate"></div><div class="toolbar" style="margin-top:12px"><button class="btn editonly" id="editDay">Modifica giornata</button><button class="btn editonly" id="addGroup">+ Fascia oraria</button><button class="btn" id="route">Percorso su Google Maps</button></div><div class="progress"><div id="progress"></div></div><div id="content"></div></section><aside class="mapbox"><div id="filters" class="filters"></div><div id="map" class="map"></div><p class="muted" style="font-size:12px">Mappa OpenStreetMap. Le posizioni sono indicate dalle coordinate delle attività.</p></aside></div><p class="footer">Salvataggio automatico nel browser corrente. Per cambiare dispositivo, esporta e importa il backup JSON. Non caricare QR code o dati personali su GitHub Pages.</p></main>
-<div id="modal" class="modal hidden"><form id="editor" class="dialog"><h3 id="modalTitle"></h3><div id="fields"></div><div class="toolbar" style="justify-content:flex-end"><button type="button" class="btn" id="cancel">Annulla</button><button class="btn primary">Salva</button></div></form></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Itinerario Giappone</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+:root{--bg:#EBEFEE;--sf:#FAFBFA;--sf2:#E1E7E6;--ink:#142026;--mut:#566870;--line:#C9D3D3;--acc:#27478C;--accink:#fff;--dan:#A8261F;--ok:#2F6B45}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1518;--sf:#172126;--sf2:#1F2C32;--ink:#E6EEEE;--mut:#94A7AE;--line:#2B3A41;--acc:#8CAEF2;--accink:#0C1520;--dan:#FF8F86;--ok:#7CCB9A;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;padding:20px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.app{max-width:1200px;margin:0 auto}
+h1{margin:0;font-size:clamp(28px,6vw,44px);line-height:1.1}
+.sub{color:var(--mut);margin:4px 0 0;font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--sf);padding:7px 13px;border-radius:5px;cursor:pointer;min-height:36px}
+.btn.pri{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.btn.dan{color:var(--dan)}.btn.sm{min-height:30px;padding:3px 9px;font-size:13px}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 8px}
+.plate{flex:0 0 auto;min-width:72px;padding:8px 10px;border:1px solid var(--line);border-top:5px solid var(--c,var(--ink));border-radius:5px;background:var(--sf);cursor:pointer;text-align:left;line-height:1.25}
+.plate b{display:block;font:600 18px ui-monospace,Menlo,monospace}
+.plate small{display:block;color:var(--mut);font-size:11.5px;white-space:nowrap}
+.plate.on{background:var(--c,var(--ink));color:#fff;border-color:var(--c,var(--ink))}
+.plate.on small{color:#fff;opacity:.85}
+.layout{display:grid;gap:14px;margin-top:8px}
+.mapcol{position:sticky;top:0;z-index:5}
+#map{height:290px;border:1px solid var(--line);border-radius:6px;background:var(--sf2)}
+@media(min-width:980px){.layout{grid-template-columns:6fr 5fr;gap:28px;align-items:start}.mapcol{order:2;top:12px}#map{height:640px}}
+.dayhead h2{margin:2px 0;font-size:24px}
+.dayhead p{margin:0;color:var(--mut);font-size:14px}
+.bar{height:6px;background:var(--sf2);border-radius:3px;overflow:hidden;margin:8px 0;max-width:200px}.bar i{display:block;height:100%;background:var(--ok)}
+.slot{border-top:1px solid var(--line);padding:12px 0 6px}
+.slot h3{margin:0 0 4px;font-size:15px}.slot h3 span{font:400 12px ui-monospace,monospace;color:var(--mut);margin-left:8px}
+.stops{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:8px;border:1px solid transparent;border-radius:5px;cursor:pointer}
+.stop:hover{background:var(--sf2)}.stop.focus{background:var(--sf2);border-color:var(--acc)}
+.badge{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 12px ui-monospace,monospace}
+.stop h4{margin:0;font-size:15px;display:inline}
+.tag{font:500 10.5px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-left:8px}
+.note{margin:2px 0 0;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.stop a{font-size:12.5px;color:var(--acc)}
+.stop.done h4{text-decoration:line-through;opacity:.55}
+.chk{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--sf);cursor:pointer;color:transparent;font-size:17px}
+.chk[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.ed{display:none;gap:4px;margin-top:4px}body.editing .ed{display:flex}
+.ov{display:block;width:100%;text-align:left;margin:0 0 10px;padding:10px 12px 10px 16px;border:1px solid var(--line);border-left:8px solid var(--c);border-radius:6px;background:var(--sf);cursor:pointer}
+.ov h3{margin:0;font-size:16px}.ov p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--sf);color:var(--ink);width:min(560px,94vw);padding:18px}
+dialog::backdrop{background:rgba(8,14,18,.55)}
+label{display:grid;gap:3px;margin-bottom:10px;font-size:13px;font-weight:600}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:8px 10px;width:100%;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.lmk{background:none;border:0}
+.lmk div{width:24px;height:24px;border-radius:50%;border:2px solid #fff;color:#fff;font:600 11px ui-monospace,monospace;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.lmk.f div{outline:3px solid var(--acc)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div><h1 id="title"></h1><p class="sub" id="stats"></p></div>
+  <div class="acts">
+    <button class="btn" id="editBtn" aria-pressed="false">Modifica</button>
+    <button class="btn" id="txtBtn">Esporta testo</button>
+    <button class="btn" id="bakBtn">Scarica backup</button>
+    <button class="btn" id="impBtn">Importa backup</button>
+    <input type="file" id="impFile" accept=".json,application/json" hidden>
+  </div>
+</header>
+<nav class="rail" id="rail"></nav>
+<main class="layout">
+  <section class="mapcol"><div id="map"></div></section>
+  <section id="list"></section>
+</main>
+<div class="foot"><span>Tutto si salva automaticamente in questo browser (nessun server).</span><button class="btn sm dan" id="resetBtn">Ripristina esempio</button></div>
+</div>
+
+<dialog id="dlg">
+  <form id="form">
+    <h2 id="dTitle" style="margin:0 0 12px;font-size:20px">Tappa</h2>
+    <label>Nome<input id="fName" required></label>
+    <div class="row">
+      <label>Categoria<select id="fCat"></select></label>
+      <label>Fascia<select id="fSlot"></select></label>
+    </div>
+    <label>Note<textarea id="fNote" rows="2"></textarea></label>
+    <label>Posizione (coordinate o link lungo di Google Maps)<input id="fCoord" placeholder="35.6586, 139.7454"></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button type="button" class="btn sm" id="fFind">Cerca il nome sulla mappa</button><span id="fStat" class="sub"></span></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button type="button" class="btn" id="fCancel">Annulla</button><button class="btn pri">Salva</button></div>
+  </form>
+</dialog>
+<dialog id="txtDlg">
+  <h2 style="margin:0 0 10px;font-size:20px">Itinerario in testo</h2>
+  <textarea id="txt" readonly style="min-height:300px;font:13px ui-monospace,monospace"></textarea>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn" id="txtClose">Chiudi</button><button class="btn pri" id="txtCopy">Copia</button></div>
+</dialog>
+
+<script>
+(function(){
 'use strict';
-// Schermata dimostrativa: non usare per proteggere informazioni riservate.
-const ACCESS_WORD='Ilo&Suppergiu';
-const KEY='ilario-japan-planner-v1';
-const colors=['#98283f','#9a592b','#98852a','#52922f','#249264','#288b8b','#26749d','#294c96','#5a2e96','#8d3298'];
-const types=['Luogo','Hotel','Pasto','Negozio','Timbro','Gachapon','Trasporto','Altro'];
-const sample=[{id:'d1',date:'2026-01-01',title:'Tokyo: primi passi',city:'Tokyo',groups:[{id:'g1',title:'Mattina',start:'09:00',end:'12:30',transport:'Spostamenti con i mezzi pubblici.',items:[{id:'a1',time:'09:30',name:'Tempio Sensō-ji',type:'Luogo',notes:'Esempio da personalizzare.',lat:35.7148,lng:139.7967,url:'',done:false},{id:'a2',time:'11:00',name:'Nakamise-dori',type:'Negozio',notes:'Passeggiata dimostrativa.',lat:35.7129,lng:139.7964,url:'',done:false}]},{id:'g2',title:'Pomeriggio',start:'14:00',end:'18:00',transport:'',items:[{id:'a3',time:'15:00',name:'Shibuya Crossing',type:'Luogo',notes:'Tappa dimostrativa.',lat:35.6595,lng:139.7005,url:'',done:false}]}]},{id:'d2',date:'2026-01-02',title:'Kyoto: templi e quartieri',city:'Kyoto',groups:[{id:'g3',title:'Mattina',start:'09:00',end:'12:00',transport:'',items:[{id:'a4',time:'10:00',name:'Fushimi Inari Taisha',type:'Luogo',notes:'Tappa dimostrativa.',lat:34.9671,lng:135.7727,url:'',done:false}]}]}];
-const $=id=>document.getElementById(id),escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
-function normalize(arr){return arr.map(d=>({...d,groups:Array.isArray(d.groups)?d.groups:(d.items?.length?[{id:uid(),title:'Programma del giorno',start:'09:00',end:'18:00',transport:'',items:d.items}]:[])}))}
-let data;try{const old=JSON.parse(localStorage.getItem(KEY));data=Array.isArray(old)&&old.length?normalize(old):structuredClone(sample)}catch{data=structuredClone(sample)}
-let selected=data[0].id,overview=false,edit=false,map,layer,formContext,visible=new Set(types);
-const day=()=>data.find(d=>d.id===selected)||data[0];const allItems=d=>d.groups.flatMap(g=>g.items||[]);const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch{alert('Salvataggio non riuscito. Esporta un backup JSON.')}};
-const dateFmt=(v,long=false)=>{const d=new Date(v+'T12:00:00');return isNaN(d)?v:new Intl.DateTimeFormat('it-IT',long?{weekday:'long',day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'short'}).format(d)};
-function render(){data.sort((a,b)=>a.date.localeCompare(b.date));const all=data.flatMap(allItems),done=all.filter(a=>a.done).length;$('range').textContent=`${dateFmt(data[0].date)} ${data[0].date.slice(0,4)} → ${dateFmt(data.at(-1).date)} ${data.at(-1).date.slice(0,4)}`.toUpperCase();$('stats').textContent=`${data.length} giorni · ${all.filter(a=>a.type==='Luogo').length} luoghi · ${all.filter(a=>a.type==='Timbro').length} timbri · ${all.filter(a=>a.type==='Gachapon').length} gachapon · ${done}/${all.length} fatte`;$('app').classList.toggle('editing',edit);$('days').innerHTML=`<button class="day ${overview?'active':''}" style="--accent:#172b35" data-view="all"><strong>Tutti</strong><small>${data.length} giorni</small><small>Panoramica</small></button>`+data.map((d,i)=>`<button class="day ${!overview&&selected===d.id?'active':''}" style="--accent:${colors[i%colors.length]}" data-day="${escapeHtml(d.id)}"><strong>${String(i+1).padStart(2,'0')}</strong><small>${escapeHtml(dateFmt(d.date))}</small><small>${escapeHtml(d.city)}</small><small>${allItems(d).filter(a=>a.done).length}/${allItems(d).length}</small></button>`).join('');$('deleteDay').disabled=data.length===1;$('editDay').disabled=overview;$('addGroup').disabled=overview;$('route').disabled=overview;
-if(overview){$('dayKicker').textContent='PANORAMICA';$('dayTitle').textContent='Tutte le giornate';$('dayDate').textContent='Seleziona una giornata per vedere le tappe.';$('progress').style.width='0%';$('content').innerHTML=data.map((d,i)=>`<button class="overviewcard" data-open="${escapeHtml(d.id)}"><strong>${String(i+1).padStart(2,'0')} · ${escapeHtml(d.title)}</strong><small>${escapeHtml(dateFmt(d.date,true))} · ${escapeHtml(d.city)} · ${allItems(d).length} tappe</small><small>${escapeHtml(allItems(d).slice(0,6).map(a=>a.name).join(' · '))}</small></button>`).join('')}else{const d=day(),items=allItems(d);$('dayKicker').textContent=`● GIORNO ${data.indexOf(d)+1}`;$('dayTitle').textContent=d.title;$('dayDate').textContent=`${dateFmt(d.date,true)} · ${d.city}`;$('progress').style.width=(items.length?items.filter(a=>a.done).length/items.length*100:0)+'%';$('content').innerHTML=d.groups.map(g=>`<div class="section"><div class="sectionhead"><h3>${escapeHtml(g.title)} <span class="muted" style="font-size:14px">${escapeHtml(g.start)}–${escapeHtml(g.end)}</span></h3><div class="toolbar editonly"><button class="btn" data-editgroup="${escapeHtml(g.id)}">Modifica fascia</button><button class="btn warn" data-deletegroup="${escapeHtml(g.id)}">Elimina fascia</button></div></div>${g.transport?`<div class="transport"><span class="badge">MEZZI</span> ${escapeHtml(g.transport)}</div>`:''}${(g.items||[]).slice().sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map((a,i)=>`<article class="item ${a.done?'done':''}"><span class="number">${i+1}</span><div class="itembody"><div><span class="itemtitle">${escapeHtml(a.name)}</span> <span class="badge">${escapeHtml(a.type)}</span> <span class="muted">${escapeHtml(a.time)}</span></div><div class="notes">${escapeHtml(a.notes)}</div><div class="links">${validCoords(a)?`<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.lat+','+a.lng)}">Google Maps</a>`:''}${/^https:\/\//i.test(a.url||'')?`<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">Collegamento</a>`:''}<button class="btn editonly" data-edititem="${escapeHtml(a.id)}" data-group="${escapeHtml(g.id)}">Modifica</button><button class="btn warn editonly" data-deleteitem="${escapeHtml(a.id)}" data-group="${escapeHtml(g.id)}">Elimina</button></div></div><input class="check" type="checkbox" aria-label="Completata ${escapeHtml(a.name)}" data-check="${escapeHtml(a.id)}" data-group="${escapeHtml(g.id)}" ${a.done?'checked':''}></article>`).join('')}<button class="btn editonly" data-additem="${escapeHtml(g.id)}">+ Sotto-attività</button></div>`).join('')||'<p class="muted">Aggiungi una fascia oraria per iniziare.</p>'}renderFilters();updateMap()}
-const validCoords=a=>a.lat!==''&&a.lng!==''&&a.lat!=null&&a.lng!=null&&Number.isFinite(Number(a.lat))&&Number.isFinite(Number(a.lng))&&Math.abs(Number(a.lat))<=90&&Math.abs(Number(a.lng))<=180;
-function renderFilters(){$('filters').innerHTML=types.map(t=>`<button data-filter="${t}" class="${visible.has(t)?'':'off'}">${t}</button>`).join('')}
-function updateMap(){if(!map)return;layer.clearLayers();const points=(overview?data:[day()]).flatMap(allItems).filter(a=>visible.has(a.type||'Altro')&&validCoords(a));points.forEach((a,i)=>L.marker([+a.lat,+a.lng]).bindPopup(`<strong>${escapeHtml(a.name)}</strong><br>${escapeHtml(a.time)}`).addTo(layer));if(points.length)map.fitBounds(L.latLngBounds(points.map(a=>[+a.lat,+a.lng])),{padding:[30,30],maxZoom:14});else map.setView([36.2,138.25],5)}
-function field(label,key,value='',type='text'){return `<label class="field">${label}${type==='textarea'?`<textarea name="${key}">${escapeHtml(value)}</textarea>`:`<input name="${key}" type="${type}" value="${escapeHtml(value)}" ${['title','date','name'].includes(key)?'required':''} ${type==='number'?'step="any"':''}>`}</label>`}
-function openForm(kind,obj,groupId){formContext={kind,id:obj?.id,groupId};$('modalTitle').textContent=({day:'Giornata',group:'Fascia oraria',item:'Sotto-attività'})[kind];$('fields').innerHTML=kind==='day'?field('Data','date',obj?.date||'2026-01-01','date')+field('Titolo','title',obj?.title||'')+field('Città','city',obj?.city||''):kind==='group'?field('Nome fascia (es. Mattina e pomeriggio)','title',obj?.title||'')+field('Dalle','start',obj?.start||'09:00','time')+field('Alle','end',obj?.end||'12:00','time')+field('Mezzi e spostamenti','transport',obj?.transport||'','textarea'):field('Ora','time',obj?.time||'09:00','time')+field('Nome attività','name',obj?.name||'')+`<label class="field">Categoria<select name="type">${types.map(t=>`<option ${obj?.type===t?'selected':''}>${t}</option>`).join('')}</select></label>`+field('Descrizione e dettagli','notes',obj?.notes||'','textarea')+field('Latitudine','lat',obj?.lat??'','number')+field('Longitudine','lng',obj?.lng??'','number')+field('Collegamento HTTPS (non riservato)','url',obj?.url||'','url');$('modal').classList.remove('hidden')}
-$('editor').addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));const {kind,id,groupId}=formContext;if(kind==='day'){const d=id?data.find(d=>d.id===id):{id:uid(),groups:[]};Object.assign(d,{date:v.date,title:v.title.trim(),city:v.city.trim()});if(!id){data.push(d);selected=d.id}}else if(kind==='group'){const g=id?day().groups.find(g=>g.id===id):{id:uid(),items:[]};Object.assign(g,{title:v.title.trim(),start:v.start,end:v.end,transport:v.transport});if(!id)day().groups.push(g);day().groups.sort((a,b)=>a.start.localeCompare(b.start))}else{if((v.lat==='')!==(v.lng===''))return alert('Inserisci entrambe le coordinate o nessuna.');if(v.lat!==''&&!validCoords(v))return alert('Coordinate non valide.');if(v.url&&!/^https:\/\//i.test(v.url))return alert('Il collegamento deve iniziare con https://');const g=day().groups.find(g=>g.id===groupId),a=id?g.items.find(a=>a.id===id):{id:uid(),done:false};Object.assign(a,{time:v.time,name:v.name.trim(),type:v.type,notes:v.notes,lat:v.lat,lng:v.lng,url:v.url});if(!id)g.items.push(a)}save();$('modal').classList.add('hidden');render()});
-$('days').onclick=e=>{const b=e.target.closest('[data-day],[data-view]');if(!b)return;overview=!!b.dataset.view;if(b.dataset.day)selected=b.dataset.day;render()};$('content').onclick=e=>{const b=e.target.closest('[data-open],[data-additem],[data-edititem],[data-deleteitem],[data-editgroup],[data-deletegroup]');if(!b)return;if(b.dataset.open){selected=b.dataset.open;overview=false;render();return}const gid=b.dataset.group||b.dataset.additem||b.dataset.editgroup||b.dataset.deletegroup,g=day().groups.find(g=>g.id===gid);if(b.hasAttribute('data-additem'))openForm('item',null,gid);if(b.hasAttribute('data-edititem'))openForm('item',g.items.find(a=>a.id===b.dataset.edititem),gid);if(b.hasAttribute('data-editgroup'))openForm('group',g);if(b.hasAttribute('data-deleteitem')&&confirm('Eliminare la sotto-attività?')){g.items=g.items.filter(a=>a.id!==b.dataset.deleteitem);save();render()}if(b.hasAttribute('data-deletegroup')&&confirm('Eliminare la fascia e tutte le sue sotto-attività?')){day().groups=day().groups.filter(x=>x.id!==gid);save();render()}};
-$('content').onchange=e=>{const b=e.target;if(!b.dataset.check)return;const a=day().groups.find(g=>g.id===b.dataset.group)?.items.find(a=>a.id===b.dataset.check);if(a){a.done=b.checked;save();render()}};$('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;visible.has(b.dataset.filter)?visible.delete(b.dataset.filter):visible.add(b.dataset.filter);renderFilters();updateMap()};$('editmode').onchange=e=>{edit=e.target.checked;render()};$('addDay').onclick=()=>openForm('day');$('editDay').onclick=()=>openForm('day',day());$('addGroup').onclick=()=>openForm('group');$('deleteDay').onclick=()=>{if(data.length===1)return;if(confirm('Eliminare la giornata e tutte le attività?')){data=data.filter(d=>d.id!==selected);selected=data[0].id;save();render()}};$('cancel').onclick=()=>$('modal').classList.add('hidden');
-$('route').onclick=()=>{const points=allItems(day()).filter(validCoords).sort((a,b)=>a.time.localeCompare(b.time));if(points.length<2)return alert('Servono almeno due tappe con coordinate.');const p=points.slice(0,5).map(a=>a.lat+','+a.lng);let url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(p[0])+'&destination='+encodeURIComponent(p.at(-1));if(p.length>2)url+='&waypoints='+encodeURIComponent(p.slice(1,-1).join('|'));window.open(url,'_blank','noopener,noreferrer')};
-function download(name,text,mime){const u=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}$('exportJson').onclick=()=>download('giappone-backup.json',JSON.stringify(data,null,2),'application/json');$('exportText').onclick=()=>download('giappone-itinerario.txt',data.map((d,i)=>`GIORNO ${i+1} · ${dateFmt(d.date,true)} · ${d.title}\n`+d.groups.map(g=>`${g.title} ${g.start}-${g.end}\n${g.transport}\n`+g.items.map(a=>`[${a.done?'x':' '}] ${a.time} ${a.name}: ${a.notes}`).join('\n')).join('\n\n')).join('\n\n'),'text/plain;charset=utf-8');$('poster').onclick=()=>{const html=`<!doctype html><html lang="it"><meta charset="utf-8"><title>Poster Giappone</title><style>body{background:#eaf0ef;color:#14252d;font:18px Arial;padding:24px}h1{font:76px Georgia}section{background:white;border-left:9px solid #98283f;padding:18px;margin:12px 0;break-inside:avoid}h2{font:30px Georgia}</style><h1>Giappone</h1>${data.map((d,i)=>`<section><small>GIORNO ${i+1} · ${escapeHtml(dateFmt(d.date,true))}</small><h2>${escapeHtml(d.title)}</h2><p>${escapeHtml(allItems(d).map(a=>a.name).join(' · '))}</p></section>`).join('')}</html>`;download('giappone-poster.html',html,'text/html')};
-$('importJson').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d)||!d.length||!d.every(x=>typeof x.id==='string'&&typeof x.date==='string'&&typeof x.title==='string'&&(Array.isArray(x.groups)||Array.isArray(x.items))))throw Error('File non compatibile');if(confirm('Sostituire i dati attuali con il backup?')){data=normalize(d);selected=data[0].id;overview=false;save();render()}}catch(err){alert('Importazione fallita: '+err.message)}e.target.value=''};
-function unlock(){$('gate').classList.add('hidden');$('app').classList.remove('hidden');if(!map){if(typeof L==='undefined'){$('map').textContent='Mappa non disponibile: controlla la connessione Internet.'}else{map=L.map('map').setView([36.2,138.25],5);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);layer=L.layerGroup().addTo(map)}}render();setTimeout(()=>map?.invalidateSize(),100)}$('login').onsubmit=e=>{e.preventDefault();if($('password').value!==ACCESS_WORD){$('error').textContent='Parola d’ordine non corretta.';return}sessionStorage.setItem('japan-access','yes');unlock()};$('logout').onclick=()=>{sessionStorage.removeItem('japan-access');$('gate').classList.remove('hidden');$('app').classList.add('hidden');$('password').value=''};if(sessionStorage.getItem('japan-access')==='yes')unlock();
-</script></body></html>
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var pad=function(n){return n<10?'0'+n:''+n};
+var uid=function(){return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+var CATS={v:'Da vedere',h:'Hotel',p:'Pasto',n:'Negozio',t:'Eki stamp',g:'Gachapon',m:'Spostamento'};
+var COL={v:'#27478C',h:'#6B4E9B',p:'#C0572E',n:'#2F7A6B',t:'#8A6D12',g:'#B0457A',m:'#566870'};
+var HUES=[350,28,48,96,150,176,202,226,256,282,310,332];
+var KEY='giappone-itinerario-v1';
+
+/* ---- dati di esempio (sostituibili con «Importa backup») ---- */
+function mkDay(date,title,area,mor,aft,eve){
+  function sl(name,time,arr){return {id:uid(),name:name,time:time,stops:arr.map(function(a){return {id:uid(),c:a[0],n:a[1],t:a[2]||'',lat:a[3],lng:a[4]}})}}
+  return {id:uid(),date:date,title:title,area:area,slots:[sl('Mattina','09:00–12:30',mor),sl('Pomeriggio','13:00–18:00',aft),sl('Sera','18:30–22:00',eve)]};
+}
+function sample(){
+  return {title:'Giappone',days:[
+    mkDay('2026-12-25','Arrivo a Tokyo','Tokyo',[['h','Hotel a Shinjuku','',35.6896,139.7006]],[['v','Meiji Jingu','',35.6764,139.6993],['v','Shibuya Crossing','',35.6595,139.7005]],[['p','Cena a Omoide Yokocho','',35.6930,139.6998]]),
+    mkDay('2026-12-26','Asakusa e Ueno','Tokyo',[['v','Senso-ji','',35.7148,139.7967]],[['v','Parco di Ueno','',35.7156,139.7745]],[['g','Gachapon ad Akihabara','',35.6984,139.7731]]),
+    mkDay('2026-12-27','Trasferimento a Kyoto','Kyoto',[['m','Shinkansen Tokyo → Kyoto','2h 15min']],[['v','Fushimi Inari','',34.9671,135.7727]],[['p','Cena a Pontocho','',35.0057,135.7708]])
+  ]};
+}
+var state=load();
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(valid(s))return s}catch(e){}return sample()}
+function valid(s){return s&&Array.isArray(s.days)&&s.days.length>0&&s.days.every(function(d){return d&&Array.isArray(d.slots)})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+var ui={sel:null,focus:null,edit:false,form:null};
+function hasGeo(s){return typeof s.lat==='number'&&typeof s.lng==='number'}
+function dayIdx(id){for(var i=0;i<state.days.length;i++)if(state.days[i].id===id)return i;return -1}
+function curDay(){return state.days[dayIdx(ui.sel)]||null}
+function todayIso(){var n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())}
+function initSel(){
+  var t=todayIso(),h=state.days.filter(function(d){return d.date===t})[0];
+  ui.sel=h?h.id:'all';
+}
+function fmt(iso,o){var a=iso.split('-');return new Date(Date.UTC(+a[0],+a[1]-1,+a[2])).toLocaleDateString('it-IT',Object.assign({timeZone:'UTC'},o))}
+function findStop(id){
+  for(var i=0;i<state.days.length;i++)for(var j=0;j<state.days[i].slots.length;j++){
+    var sl=state.days[i].slots[j],k=sl.stops.map(function(s){return s.id}).indexOf(id);
+    if(k>=0)return {day:state.days[i],slot:sl,stop:sl.stops[k],i:k};
+  }
+  return null;
+}
+function progress(d){var t=0,n=0;d.slots.forEach(function(sl){sl.stops.forEach(function(s){if(s.c!=='m'){t++;if(s.done)n++}})});return {t:t,n:n}}
+function nums(d){var m={},n=0;d.slots.forEach(function(sl){sl.stops.forEach(function(s){if(hasGeo(s)&&s.c!=='m')m[s.id]=++n})});return m}
+
+/* ---- rendering ---- */
+function render(){
+  $('#title').textContent=state.title||'Giappone';
+  var f=state.days[0],l=state.days[state.days.length-1],pl=0;
+  state.days.forEach(function(d){d.slots.forEach(function(sl){sl.stops.forEach(function(s){if(s.c==='v')pl++})})});
+  $('#stats').textContent=fmt(f.date,{day:'numeric',month:'short',year:'numeric'})+' → '+fmt(l.date,{day:'numeric',month:'short',year:'numeric'})+' · '+state.days.length+' giorni · '+pl+' luoghi da vedere';
+  var h='<button class="plate'+(ui.sel==='all'?' on':'')+'" data-day="all"><b>Tutti</b><small>Panoramica</small></button>';
+  state.days.forEach(function(d,i){
+    var p=progress(d);
+    h+='<button class="plate'+(ui.sel===d.id?' on':'')+'" style="--c:hsl('+HUES[i%12]+' 58% 36%)" data-day="'+d.id+'"><b>'+pad(i+1)+'</b><small>'+esc(fmt(d.date,{day:'numeric',month:'short'}))+'</small><small>'+esc(d.area)+'</small>'+(p.t?'<small>'+p.n+'/'+p.t+'</small>':'')+'</button>';
+  });
+  $('#rail').innerHTML=h;
+  $('#list').innerHTML=ui.sel==='all'?listAll():listDay(curDay());
+  drawMap();
+}
+function listAll(){
+  var h='<p class="sub" style="margin-bottom:10px">Scegli un giorno per vedere le tappe.</p>';
+  state.days.forEach(function(d,i){
+    var names=[];d.slots.forEach(function(sl){sl.stops.forEach(function(s){if(s.c==='v'||s.c==='h')names.push(s.n)})});
+    h+='<button class="ov" style="--c:hsl('+HUES[i%12]+' 58% 36%)" data-day="'+d.id+'"><h3>'+pad(i+1)+' · '+esc(d.title)+'</h3><p>'+esc(fmt(d.date,{weekday:'short',day:'numeric',month:'short'}))+' · '+esc(d.area)+'</p><p>'+esc(names.join(' · '))+'</p></button>';
+  });
+  return h+'<div class="ed"><button class="btn" data-act="add-day">+ Aggiungi giorno</button></div>';
+}
+function listDay(d){
+  var i=dayIdx(d.id),n=nums(d),p=progress(d),col='hsl('+HUES[i%12]+' 58% 36%)';
+  var h='<div class="dayhead"><p style="color:'+col+';font-weight:700">GIORNO '+(i+1)+'</p><h2>'+esc(d.title)+'</h2><p>'+esc(fmt(d.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+' · '+esc(d.area)+'</p>';
+  if(p.t)h+='<div class="bar"><i style="width:'+Math.round(p.n*100/p.t)+'%"></i></div><p>'+p.n+' su '+p.t+' fatte</p>';
+  var pts=[];d.slots.forEach(function(sl){sl.stops.forEach(function(s){if((s.c==='v'||s.c==='h')&&hasGeo(s))pts.push(s.lat+','+s.lng)})});
+  h+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">';
+  if(pts.length>1)h+='<a class="btn sm" href="https://www.google.com/maps/dir/'+pts.slice(0,10).join('/')+'" target="_blank" rel="noopener">Percorso su Google Maps</a>';
+  h+='<span class="ed" style="gap:8px"><button class="btn sm" data-act="edit-day">Titolo/data</button><button class="btn sm dan" data-act="del-day">Elimina giorno</button></span></div></div>';
+  d.slots.forEach(function(sl){
+    h+='<section class="slot"><h3>'+esc(sl.name)+'<span>'+esc(sl.time||'')+'</span></h3><ul class="stops">';
+    sl.stops.forEach(function(s,k){
+      var geo=hasGeo(s),q=geo?s.lat+','+s.lng:s.n+' Japan';
+      h+='<li class="stop'+(s.done?' done':'')+(ui.focus===s.id?' focus':'')+'" data-stop="'+s.id+'"><span class="badge" style="background:'+(COL[s.c]||COL.m)+'">'+(n[s.id]||'·')+'</span><div style="min-width:0"><h4>'+esc(s.n)+'</h4><span class="tag">'+esc(CATS[s.c]||'')+'</span>'+
+        (s.t?'<p class="note">'+esc(s.t)+'</p>':'')+(s.bk?'<p class="note"><b>Prenotazione</b> '+esc(s.bk)+'</p>':'')+
+        (s.c!=='m'?'<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Google Maps</a>':'')+
+        '<div class="ed"><button class="btn sm" data-act="up"'+(k===0?' disabled':'')+'>↑</button><button class="btn sm" data-act="down"'+(k===sl.stops.length-1?' disabled':'')+'>↓</button><button class="btn sm" data-act="edit">Modifica</button><button class="btn sm dan" data-act="del">Elimina</button></div></div>'+
+        '<button class="chk" data-act="done" aria-pressed="'+!!s.done+'" aria-label="Fatto">✓</button></li>';
+    });
+    h+='</ul><div class="ed"><button class="btn sm" data-act="add" data-slot="'+sl.id+'">+ Aggiungi tappa</button></div></section>';
+  });
+  return h;
+}
+
+/* ---- mappa ---- */
+var MAP=L.map('map',{zoomControl:true}).setView([36,137],5);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MAP);
+var LAY=L.layerGroup().addTo(MAP),lastFit='';
+function drawMap(){
+  LAY.clearLayers();
+  var days=ui.sel==='all'?state.days:[curDay()],all=ui.sel==='all',pts=[];
+  days.forEach(function(d,di){
+    var n=nums(d),line=[];
+    d.slots.forEach(function(sl){sl.stops.forEach(function(s){
+      if(!hasGeo(s)||s.c==='m')return;
+      pts.push([s.lat,s.lng]);if(s.c==='v'||s.c==='h')line.push([s.lat,s.lng]);
+      var m=L.marker([s.lat,s.lng],{title:s.n,icon:L.divIcon({className:'lmk'+(ui.focus===s.id?' f':''),html:'<div style="background:'+COL[s.c]+'">'+(all?'':n[s.id])+'</div>',iconSize:[24,24],iconAnchor:[12,12]})});
+      m.on('click',function(){if(all){ui.sel=d.id}ui.focus=s.id;render();var el=document.querySelector('[data-stop="'+s.id+'"]');if(el)el.scrollIntoView({block:'center',behavior:'smooth'})});
+      m.addTo(LAY);
+    })});
+    if(line.length>1)L.polyline(line,{color:'hsl('+HUES[dayIdx(d.id)%12]+',58%,36%)',weight:3,opacity:.8,dashArray:'6 6',interactive:false}).addTo(LAY);
+  });
+  var sig=ui.sel+'|'+pts.length;
+  if(sig!==lastFit){lastFit=sig;
+    if(pts.length>1)MAP.fitBounds(pts,{padding:[30,30],maxZoom:16});
+    else if(pts.length===1)MAP.setView(pts[0],15);else MAP.setView([36,137],5);}
+}
+window.addEventListener('resize',function(){MAP.invalidateSize()});
+
+/* ---- azioni ---- */
+$('#rail').addEventListener('click',function(e){var b=e.target.closest('[data-day]');if(b){ui.sel=b.dataset.day;ui.focus=null;render();MAP.invalidateSize()}});
+$('#list').addEventListener('click',function(e){
+  var d=e.target.closest('[data-day]');if(d){ui.sel=d.dataset.day;ui.focus=null;render();MAP.invalidateSize();return}
+  var b=e.target.closest('[data-act]'),row=e.target.closest('.stop'),id=row&&row.dataset.stop,f=id&&findStop(id);
+  if(b){
+    var a=b.dataset.act;
+    if(a==='done'&&f){f.stop.done=!f.stop.done;save();render()}
+    else if(a==='up'||a==='down'){var j=f.i+(a==='up'?-1:1),arr=f.slot.stops;if(j>=0&&j<arr.length){var t=arr[f.i];arr[f.i]=arr[j];arr[j]=t;save();render()}}
+    else if(a==='del'&&f){if(confirm('Eliminare «'+f.stop.n+'»?')){f.slot.stops.splice(f.i,1);save();render()}}
+    else if(a==='edit'&&f)openForm(f);
+    else if(a==='add')openForm(null,b.dataset.slot);
+    else if(a==='add-day'){var l=state.days[state.days.length-1],dt=new Date(l.date+'T00:00:00Z');dt.setUTCDate(dt.getUTCDate()+1);
+      var nd={id:uid(),date:dt.toISOString().slice(0,10),title:'Nuovo giorno',area:l.area||'',slots:l.slots.map(function(s){return {id:uid(),name:s.name,time:s.time||'',stops:[]}})};
+      state.days.push(nd);ui.sel=nd.id;save();render()}
+    else if(a==='edit-day'){var dd=curDay(),t=prompt('Titolo del giorno',dd.title);if(t===null)return;dd.title=t.trim()||dd.title;
+      var ar=prompt('Zona',dd.area);if(ar!==null)dd.area=ar.trim();
+      var da=prompt('Data (AAAA-MM-GG)',dd.date);if(da&&/^\d{4}-\d{2}-\d{2}$/.test(da))dd.date=da;save();render()}
+    else if(a==='del-day'){if(state.days.length<2){alert('Serve almeno un giorno');return}
+      if(confirm('Eliminare questo giorno e le sue tappe?')){state.days.splice(dayIdx(ui.sel),1);ui.sel='all';save();render()}}
+    return;
+  }
+  if(e.target.closest('a'))return;
+  if(row&&f){ui.focus=id;render();if(hasGeo(f.stop))MAP.flyTo([f.stop.lat,f.stop.lng],16,{duration:.6})}
+});
+$('#editBtn').addEventListener('click',function(){ui.edit=!ui.edit;document.body.classList.toggle('editing',ui.edit);this.setAttribute('aria-pressed',ui.edit)});
+
+/* ---- modulo tappa ---- */
+var dlg=$('#dlg');
+$('#fCat').innerHTML=Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+CATS[k]+'</option>'}).join('');
+function parseCoord(t){
+  var s=String(t||''),g=s.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/)||s.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)||s.match(/[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)||s.match(/^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
+  if(!g)return null;var a=parseFloat(g[1]),b=parseFloat(g[2]);
+  return (isNaN(a)||isNaN(b)||Math.abs(a)>90||Math.abs(b)>180)?null:{lat:a,lng:b};
+}
+function openForm(f,slotId){
+  var d=f?f.day:(curDay()||state.days[0]);
+  ui.form={stopId:f?f.stop.id:null,day:d};
+  $('#dTitle').textContent=f?'Modifica tappa':'Nuova tappa';
+  $('#fName').value=f?f.stop.n:'';$('#fCat').value=f?f.stop.c:'v';$('#fNote').value=f?f.stop.t||'':'';
+  $('#fCoord').value=f&&hasGeo(f.stop)?f.stop.lat.toFixed(5)+', '+f.stop.lng.toFixed(5):'';
+  $('#fStat').textContent='';
+  $('#fSlot').innerHTML=d.slots.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>'}).join('');
+  $('#fSlot').value=f?f.slot.id:(slotId||d.slots[0].id);
+  dlg.showModal();
+}
+$('#fCancel').addEventListener('click',function(){dlg.close()});
+$('#fFind').addEventListener('click',function(){
+  var q=$('#fName').value.trim();if(!q){$('#fStat').textContent='Scrivi prima il nome';return}
+  $('#fStat').textContent='Cerco…';
+  fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q+' Japan')).then(function(r){return r.json()}).then(function(a){
+    if(a&&a.length){$('#fCoord').value=(+a[0].lat).toFixed(5)+', '+(+a[0].lon).toFixed(5);$('#fStat').textContent='Trovato: '+a[0].display_name.split(',').slice(0,2).join(',')}
+    else $('#fStat').textContent='Nessun risultato';
+  }).catch(function(){$('#fStat').textContent='Ricerca non disponibile'});
+});
+$('#form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var fm=ui.form,c=parseCoord($('#fCoord').value),d=fm.day;
+  var sl=d.slots.filter(function(s){return s.id===$('#fSlot').value})[0]||d.slots[0];
+  var vals={n:$('#fName').value.trim(),c:$('#fCat').value,t:$('#fNote').value.trim(),lat:c?c.lat:null,lng:c?c.lng:null};
+  if(fm.stopId){
+    var f=findStop(fm.stopId);Object.assign(f.stop,vals);
+    if(f.slot!==sl){f.slot.stops.splice(f.i,1);sl.stops.push(f.stop)}
+  }else{vals.id=uid();sl.stops.push(vals);ui.focus=vals.id}
+  dlg.close();save();render();
+});
+
+/* ---- esporta / backup / importa ---- */
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+$('#bakBtn').addEventListener('click',function(){download(new Blob([JSON.stringify(state,null,1)],{type:'application/json'}),'itinerario-giappone-'+todayIso()+'.json')});
+$('#impBtn').addEventListener('click',function(){$('#impFile').click()});
+$('#impFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){
+    var o;try{o=JSON.parse(rd.result)}catch(e){alert('Il file non è un JSON valido.');return}
+    if(!valid(o)){alert('Il file non contiene un itinerario riconoscibile.');return}
+    if(!confirm('Sostituire l\'itinerario attuale con quello del file?'))return;
+    state=o;initSel();save();render();
+  };
+  rd.readAsText(f);this.value='';
+});
+$('#resetBtn').addEventListener('click',function(){if(confirm('Tornare all\'itinerario di esempio? Le modifiche attuali andranno perse (scarica prima un backup).')){state=sample();initSel();save();render()}});
+$('#txtBtn').addEventListener('click',function(){
+  var o=[(state.title||'Giappone').toUpperCase()];
+  state.days.forEach(function(d,i){
+    o.push('','GIORNO '+(i+1)+' · '+fmt(d.date,{weekday:'long',day:'numeric',month:'long'})+' · '+d.title+(d.area?' ('+d.area+')':''));
+    d.slots.forEach(function(sl){
+      o.push('  '+sl.name.toUpperCase()+(sl.time?' ('+sl.time+')':''));
+      sl.stops.forEach(function(s){o.push((s.done?'   ✓ ':'   - ')+'['+(CATS[s.c]||'Tappa')+'] '+s.n+(s.t?' — '+s.t:'')+(s.bk?' | Prenotazione: '+s.bk:''))});
+    });
+  });
+  $('#txt').value=o.join('\n');$('#txtDlg').showModal();
+});
+$('#txtClose').addEventListener('click',function(){$('#txtDlg').close()});
+$('#txtCopy').addEventListener('click',function(){var t=$('#txt');try{navigator.clipboard.writeText(t.value)}catch(e){t.select()}});
+
+initSel();render();
+setTimeout(function(){MAP.invalidateSize();lastFit='';drawMap()},200);
+})();
+</script>
+</body>
+</html>
