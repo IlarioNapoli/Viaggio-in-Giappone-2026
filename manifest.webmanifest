@@ -1,0 +1,17 @@
+{
+  "name": "Giappone · Itinerario",
+  "short_name": "Giappone",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf0ef",
+  "theme_color": "#eaf0ef",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
